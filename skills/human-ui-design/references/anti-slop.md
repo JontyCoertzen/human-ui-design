@@ -17,6 +17,7 @@
 | Every section built the same way (big headline one side, paragraph the other, full-width colour band) | The page becomes one pattern repeated; the story never changes pace | Give each section the layout its content needs; break the pattern at least once with a full-bleed image, a sequence, a quote, or real data |
 | Headlines that are all short slogans ending in a full stop (“Make good last.” “Let's talk.”) | A recognisable AI copy cadence; each line sounds like the last | Mix forms: a plain statement of fact, a question, a name, a number, a line in someone's own words |
 | Small light-grey body text, especially on coloured bands | Fails contrast and reads as decoration, not information | Body text at 16px or more in a dark ink; measure contrast on the actual background |
+| Marquee or ticker: a band of moving words, names or logos, usually under the hero | Movement with nothing to say; the band every generated site now has. A brief asking for it is not a reason | Keep it still: one row of up to six real logos in their own colours (used with permission) under the hero, a list of names, or one client story with its result |
 
 ## Second-order tells
 
@@ -27,7 +28,6 @@ Ban the list above and agents reach for the next set of defaults: the “distinc
 | Inter, Geist, Space Grotesk, Satoshi or Instrument Serif as the “safe distinctive” pick | The default answer when told to avoid the default | The brand already uses it, or its letterforms suit the voice better than the alternatives you tried |
 | Monospace micro-labels and coordinates (`[01]`, `EST. 2024`, `LAT −26.1`) | The second-generation eyebrow | Real technical data, code or measurements |
 | Bento grid of mismatched tiles | The second-generation three-card grid | A real dashboard or a product with genuinely different features to show side by side |
-| Marquee or ticker of repeated words | Movement with nothing to say | Live or changing content: scores, departures, a real feed |
 | Grain, noise or film overlay | Texture standing in for imagery | The brand's own print or film material |
 | Giant outlined or background words, oversized decorative numbers | Scale used as ornament | A figure that is the message and is explained beside it |
 | Full-width footer wordmark | The sign-off every template now has | The name is the brand's main asset and nothing more useful belongs there |

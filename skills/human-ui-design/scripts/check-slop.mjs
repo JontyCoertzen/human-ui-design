@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Measures a rendered page for the tells in references/anti-slop.md and the hard failures in references/review-gate.md.
-// Usage: node check-slop.mjs <url> [--out <dir>] [--widths 1440,768,390] [--allow marquee,bento]
-// --allow names tells whose content reason DESIGN.md records; keys: marquee outlined sticker grain cursor bento
+// Usage: node check-slop.mjs <url> [--out <dir>] [--widths 1440,768,390] [--allow bento,grain]
+// --allow names tells whose content reason DESIGN.md records; keys: outlined sticker grain cursor bento
 // glass-nav wordmark labels mono font.
 // Needs Playwright: npm i -D playwright && npx playwright install chromium (found from the current directory or this
 // script's). Elsewhere, PLAYWRIGHT_MODULE names the module file and CHROMIUM_PATH the browser to launch.
@@ -17,7 +17,7 @@ const flag = (name, fallback) => {
 	return i === -1 ? fallback : args[i + 1]
 }
 if (!url) {
-	console.error("usage: node check-slop.mjs <url> [--out <dir>] [--widths 1440,768,390] [--allow marquee,bento]")
+	console.error("usage: node check-slop.mjs <url> [--out <dir>] [--widths 1440,768,390] [--allow bento,grain]")
 	process.exit(2)
 }
 const out = flag("out", "slop-check")
@@ -349,8 +349,11 @@ const hard = unique(failures)
 if (desktop.illustrative.length) {
 	warn.push(`Illustrative or generated images: ${desktop.illustrative.map((i) => `${i.src} (${i.width}×${i.height})`).join(", ")}. Generated people in the hero or as proof fail the review gate.`)
 }
-const unexplained = desktop.second.filter((t) => !allowed.includes(t.key))
-const explained = desktop.second.filter((t) => allowed.includes(t.key))
+const moving = desktop.second.find((t) => t.key === "marquee")
+if (moving) hard.push(`${moving.text}: a band of moving words, names or logos; keep them still in one row`)
+const waivable = desktop.second.filter((t) => t.key !== "marquee")
+const unexplained = waivable.filter((t) => !allowed.includes(t.key))
+const explained = waivable.filter((t) => allowed.includes(t.key))
 if (unexplained.length >= 2) hard.push(`Second-order tells with no recorded content reason: ${unexplained.map((t) => `${t.text} [${t.key}]`).join("; ")}`)
 else if (unexplained.length) warn.push(`Second-order tell: ${unexplained[0].text} [${unexplained[0].key}]`)
 if (desktop.longestSameRun >= 3) warn.push(`${desktop.longestSameRun} sections in a row share one layout (${desktop.signatures.join(" → ")})`)

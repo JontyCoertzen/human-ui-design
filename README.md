@@ -14,7 +14,7 @@ This skill captures a reusable design process—not a specific visual identity, 
 - **Designs for real production.** Test at actual physical sizes and in one colour; make editable vector paths and verify the specific printer/embroiderer requirements rather than treating image generation as final artwork.
 - **Finds the brand's own truths first.** The agent reads the existing site, copy and files and lists what it found before asking you anything.
 - **Puts the direction on paper before code.** `DESIGN.md` holds the premise, every colour with where it appears, the layout of every section, and every headline in order. A new brand also gets a rendered brand identity page to approve.
-- **Measures the rendered page.** `scripts/check-slop.mjs` loads the page at 1440, 768 and 390px and reports contrast failures, overflow, tracked uppercase labels, decorative numbering, overused typefaces, slogan headlines, repeated section layouts, unused palette colours, generated-image markers and the second-order tells (marquees, bento grids, grain, stickers, custom cursors and the rest).
+- **Measures the rendered page.** `scripts/check-slop.mjs` loads the page at 1440, 768 and 390px and reports contrast failures, overflow, tracked uppercase labels, decorative numbering, overused typefaces, slogan headlines, repeated section layouts, unused palette colours, generated-image markers and marquees and tickers as a hard failure, the second-order tells (bento grids, grain, stickers, custom cursors and the rest).
 - **Gets an independent review.** A fresh reviewer sees only the screenshots and the review gate, not the builder's reasoning.
 - **Restarts instead of polishing.** One “this looks like AI” from you means new directions, not another pass.
 - **Keeps approved work stable** through `DESIGN.md` and the brand identity page.
@@ -35,7 +35,7 @@ npm i -D playwright && npx playwright install chromium
 node ~/.claude/skills/human-ui-design/scripts/check-slop.mjs https://your-site.test --out slop-check
 ~~~
 
-Adjust the path to wherever the skill is installed. It exits with 1 when there are hard failures. Tells you use on purpose go in `DESIGN.md` with their reason and are passed as `--allow marquee,bento`.
+Adjust the path to wherever the skill is installed. It exits with 1 when there are hard failures. Tells you use on purpose go in `DESIGN.md` with their reason and are passed as `--allow bento,grain`.
 
 ## Quick start
 

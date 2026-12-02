@@ -63,7 +63,7 @@ For open briefs, show two or three **genuinely different** directions when a use
 
 ### 3. Build
 
-Use semantic tokens for type, colour, spacing, imagery, components, and motion. Follow the project's established stack. Use [anti-slop.md](references/anti-slop.md) while building, both its first-order and second-order tells. These are warnings, not blanket bans: a numbered workflow or a ticker of live data is right when the content needs it, and the reason goes in `DESIGN.md`.
+Use semantic tokens for type, colour, spacing, imagery, components, and motion. Follow the project's established stack. Use [anti-slop.md](references/anti-slop.md) while building, both its first-order and second-order tells. These are warnings, not blanket bans: a numbered workflow or a bento of genuinely different features is right when the content needs it, and the reason goes in `DESIGN.md`.
 
 Use authentic client photography first. Generated photos of people give a page away even when labelled; without real photos, follow the fallback order in [art-direction.md](references/art-direction.md).
 
@@ -78,7 +78,7 @@ node <skill>/scripts/check-slop.mjs <url> --out slop-check
 It renders the page at 1440, 768 and 390px with Playwright and measures contrast, overflow, uppercase tracked labels, decorative numbering, overused typefaces, slogan headlines, repeated section layouts, unused palette colours, generated-image markers and the second-order tells. It saves full-page screenshots and thumbnails.
 
 - Hard failures block completion.
-- A warning stands unless `DESIGN.md` records its content reason. Pass the keys of tells you have justified with `--allow` (for example `--allow marquee`).
+- A warning stands unless `DESIGN.md` records its content reason. Pass the keys of tells you have justified with `--allow` (for example `--allow bento`). A marquee or ticker is a hard failure and cannot be allowed.
 - If Playwright cannot run here, say so in the handoff. Do not describe the result as if the checker had passed.
 
 ### 5. Independent review

@@ -81,7 +81,7 @@ Anything from [anti-slop.md](../references/anti-slop.md) this site uses, with th
 
 | Tell | Checker key | Content reason |
 | --- | --- | --- |
-| [e.g. ticker] | [marquee] | [shows the real live fixture list] |
+| [e.g. bento grid] | [bento] | [four features that genuinely differ, each with its own screenshot] |
 
 ### Spacing and geometry
 
